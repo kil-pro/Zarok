@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAROK - Aprende un nuevo idioma</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f8f2;color:#26382d;font-family:Arial,sans-serif}
+header{background:#268b50;color:white;padding:22px;text-align:center}
+header h1{font-size:38px;margin:5px}
+header p{margin:5px}
+main{max-width:650px;margin:20px auto;padding:12px}
+.card{background:white;border-radius:17px;padding:20px;margin-bottom:15px;box-shadow:0 3px 12px #0000000c}
+h2{margin-top:5px}
+button{border:0;border-radius:12px;padding:15px;background:#268b50;color:white;font-size:16px;font-weight:bold;width:100%;margin-top:9px;cursor:pointer}
+button.option{background:#edf5ee;color:#26382d;border:2px solid #dce9dd;text-align:left}
+button.option:active{background:#d7efdc}
+button:disabled{opacity:.5}
+.small{color:#718077;font-size:13px}
+.word{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee}
+.big{font-size:35px;font-weight:bold;text-align:center;padding:15px}
+.bar{background:#e2e9e2;height:10px;border-radius:20px;overflow:hidden}
+.bar div{background:#268b50;height:100%;width:0}
+#quiz,#result{display:none}
+footer{text-align:center;color:#718077;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌍 ZAROK</h1>
+<p>Un idioma. Un mundo.</p>
+<p>⭐ <span id="xp">0</span> XP</p>
+</header>
+
+<main>
+
+<section id="home">
+<div class="card">
+<h2>🦊 ¡Bienvenido a Zarok!</h2>
+<p>Aprende un idioma completamente nuevo creado para todo el mundo.</p>
+<p class="small">Sin tildes, sin letras raras y con reglas sencillas.</p>
+<button onclick="start()">EMPEZAR A APRENDER</button>
+</div>
+
+<div class="card">
+<h2>📚 Diccionario oficial</h2>
+<div id="dictionary"></div>
+</div>
+
+<div class="card">
+<h2>📜 Reglas de Zarok</h2>
+<p>1. No existen las tildes.</p>
+<p>2. Cada letra tiene un sonido.</p>
+<p>3. Las frases siguen el orden sujeto + verbo + complemento.</p>
+<p>4. No hay verbos irregulares.</p>
+</div>
+
+<div class="card">
+<h2>🗺️ Curso</h2>
+<p>🌱 Unidad 1: Primer contacto</p>
+<p>🌿 Unidad 2: Personas y objetos 🔒</p>
+<p>🌳 Unidad 3: Construir frases 🔒</p>
+<p>🌲 Unidad 4: Conversaciones 🔒</p>
+</div>
+</section>
+
+<section id="quiz">
+<div class="card">
+<p class="small">UNIDAD 1 · PRIMER CONTACTO</p>
+<div class="bar"><div id="progress"></div></div>
+<p id="number">Pregunta 1 de 5</p>
+<div class="big" id="question">Hola</div>
+<p style="text-align:center">¿Como se dice en Zarok?</p>
+<div id="answers"></div>
+<p id="feedback"></p>
+<button id="next" onclick="advance()" disabled>CONTINUAR</button>
+</div>
+</section>
+
+<section id="result">
+<div class="card" style="text-align:center">
+<div style="font-size:60px">🏆</div>
+<h2>¡Leccion terminada!</h2>
+<p id="score"></p>
+<h2>⭐ +<span id="earned"></span> XP</h2>
+<button onclick="back()">VOLVER A LA ACADEMIA</button>
+<button onclick="start()">REPETIR LECCION</button>
+</div>
+</section>
+
+</main>
+
+<footer>
+ZAROK © 2026 · Academia internacional<br>
+Un idioma creado para unir al mundo 🌍
+</footer>
+
+<script>
+const words=[
+["Hola","salo"],
+["Adios","varek"],
+["Yo","mi"],
+["Tu","ti"],
+["Agua","nura"]
+];
+
+let xp=Number(localStorage.getItem("zarokXP")||0);
+let questions=[],index=0,points=0,selected=false;
+
+document.getElementById("xp").textContent=xp;
+
+function dictionary(){
+document.getElementById("dictionary").innerHTML=
+words.map(w=>`<div class="word"><span>${w[0]}</span><b>${w[1]}</b></div>`).join("");
+}
+dictionary();
+
+function start(){
+questions=[...words].sort(()=>Math.random()-.5);
+index=0;
+points=0;
+document.getElementById("home").style.display="none";
+document.getElementById("result").style.display="none";
+document.getElementById("quiz").style.display="block";
+showQuestion();
+}
+
+function showQuestion(){
+selected=false;
+document.getElementById("next").disabled=true;
+document.getElementById("feedback").textContent="";
+document.getElementById("number").textContent=`Pregunta ${index+1} de 5`;
+document.getElementById("progress").style.width=(index/5*100)+"%";
+document.getElementById("question").textContent=questions[index][0];
+
+let correct=questions[index][1];
+let options=[correct,...words.filter(w=>w[1]!==correct).map(w=>w[1])]
+.sort(()=>Math.random()-.5);
+
+document.getElementById("answers").innerHTML="";
+options.forEach(answer=>{
+let btn=document.createElement("button");
+btn.className="option";
+btn.textContent=answer;
+btn.onclick=()=>{
+if(selected)return;
+selected=true;
+if(answer===correct){
+points++;
+document.getElementById("feedback").textContent="¡Correcto! ⭐";
+}else{
+document.getElementById("feedback").textContent="La respuesta correcta es: "+correct;
+}
+document.querySelectorAll(".option").forEach(b=>b.disabled=true);
+document.getElementById("next").disabled=false;
+};
+document.getElementById("answers").appendChild(btn);
+});
+}
+
+function advance(){
+index++;
+if(index>=5){finish();}else{showQuestion();}
+}
+
+function finish(){
+document.getElementById("quiz").style.display="none";
+document.getElementById("result").style.display="block";
+let earned=points*10;
+xp+=earned;
+localStorage.setItem("zarokXP",xp);
+document.getElementById("xp").textContent=xp;
+document.getElementById("score").textContent=`Has acertado ${points} de 5 preguntas.`;
+document.getElementById("earned").textContent=earned;
+}
+
+function back(){
+document.getElementById("result").style.display="none";
+document.getElementById("home").style.display="block";
+}
+</script>
+
+</body>
+  </html>
