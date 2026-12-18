@@ -2,185 +2,359 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ZAROK - Aprende un nuevo idioma</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3f8f2;color:#26382d;font-family:Arial,sans-serif}
-header{background:#268b50;color:white;padding:22px;text-align:center}
-header h1{font-size:38px;margin:5px}
-header p{margin:5px}
-main{max-width:650px;margin:20px auto;padding:12px}
-.card{background:white;border-radius:17px;padding:20px;margin-bottom:15px;box-shadow:0 3px 12px #0000000c}
+body{margin:0;background:#f3f7fb;color:#263238;font-family:Arial,sans-serif}
+header{background:#172b50;color:white;padding:18px;text-align:center}
+.logo{font-size:32px;font-weight:bold;color:#75e0a9}
+.stats{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:12px}
+main{max-width:1000px;margin:20px auto;padding:12px}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}
+button{border:0;border-radius:12px;padding:12px 15px;background:#268b50;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+nav button{background:#e5eaf2;color:#263238}
+nav button.active{background:#268b50;color:white}
+.card{background:white;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 3px 12px #0001}
+h1{font-size:28px}
 h2{margin-top:5px}
-button{border:0;border-radius:12px;padding:15px;background:#268b50;color:white;font-size:16px;font-weight:bold;width:100%;margin-top:9px;cursor:pointer}
-button.option{background:#edf5ee;color:#26382d;border:2px solid #dce9dd;text-align:left}
-button.option:active{background:#d7efdc}
-button:disabled{opacity:.5}
-.small{color:#718077;font-size:13px}
-.word{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee}
-.big{font-size:35px;font-weight:bold;text-align:center;padding:15px}
-.bar{background:#e2e9e2;height:10px;border-radius:20px;overflow:hidden}
-.bar div{background:#268b50;height:100%;width:0}
-#quiz,#result{display:none}
-footer{text-align:center;color:#718077;font-size:12px;padding:20px}
+.small{color:#718096;font-size:13px}
+.big{font-size:32px;font-weight:bold;text-align:center;padding:12px}
+input{width:100%;padding:12px;border:1px solid #ccd4df;border-radius:10px;margin:8px 0;font-size:16px}
+.progress{height:10px;background:#e8edf2;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress span{display:block;height:100%;background:#268b50;width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.lessongrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:12px}
+.word{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eee}
+.word strong{font-size:18px}
+.choice{display:block;width:100%;text-align:left;background:#edf2f7;color:#263238;border:2px solid #dce3ed;margin:8px 0}
+.choice.correct{background:#d9f7e5;border-color:#268b50}
+.choice.wrong{background:#ffe3e3;border-color:#d44}
+.notice{background:#fff4d6;padding:13px;border-radius:10px;margin:12px 0;color:#755600}
+.green{background:#e1f7e9;color:#176b3e}
+footer{text-align:center;color:#718096;font-size:12px;padding:20px}
+@media(max-width:600px){nav button{flex:1;font-size:12px;padding:10px 5px}.lessongrid{grid-template-columns:repeat(5,1fr)}}
 </style>
 </head>
 <body>
-
 <header>
-<h1>🌍 ZAROK</h1>
+<div class="logo">✦ ZAROK</div>
 <p>Un idioma. Un mundo.</p>
-<p>⭐ <span id="xp">0</span> XP</p>
+<div class="stats">
+<span>⚡ <b id="xp">0</b> XP</span>
+<span>💎 <b id="gems">20</b></span>
+<span>🔥 <b id="streak">0</b> días</span>
+<span>🏆 Nivel <b id="level">1</b></span>
+</div>
 </header>
-
 <main>
-
-<section id="home">
-<div class="card">
-<h2>🦊 ¡Bienvenido a Zarok!</h2>
-<p>Aprende un idioma completamente nuevo creado para todo el mundo.</p>
-<p class="small">Sin tildes, sin letras raras y con reglas sencillas.</p>
-<button onclick="start()">EMPEZAR A APRENDER</button>
-</div>
-
-<div class="card">
-<h2>📚 Diccionario oficial</h2>
-<div id="dictionary"></div>
-</div>
-
-<div class="card">
-<h2>📜 Reglas de Zarok</h2>
-<p>1. No existen las tildes.</p>
-<p>2. Cada letra tiene un sonido.</p>
-<p>3. Las frases siguen el orden sujeto + verbo + complemento.</p>
-<p>4. No hay verbos irregulares.</p>
-</div>
-
-<div class="card">
-<h2>🗺️ Curso</h2>
-<p>🌱 Unidad 1: Primer contacto</p>
-<p>🌿 Unidad 2: Personas y objetos 🔒</p>
-<p>🌳 Unidad 3: Construir frases 🔒</p>
-<p>🌲 Unidad 4: Conversaciones 🔒</p>
-</div>
-</section>
-
-<section id="quiz">
-<div class="card">
-<p class="small">UNIDAD 1 · PRIMER CONTACTO</p>
-<div class="bar"><div id="progress"></div></div>
-<p id="number">Pregunta 1 de 5</p>
-<div class="big" id="question">Hola</div>
-<p style="text-align:center">¿Como se dice en Zarok?</p>
-<div id="answers"></div>
-<p id="feedback"></p>
-<button id="next" onclick="advance()" disabled>CONTINUAR</button>
-</div>
-</section>
-
-<section id="result">
-<div class="card" style="text-align:center">
-<div style="font-size:60px">🏆</div>
-<h2>¡Leccion terminada!</h2>
-<p id="score"></p>
-<h2>⭐ +<span id="earned"></span> XP</h2>
-<button onclick="back()">VOLVER A LA ACADEMIA</button>
-<button onclick="start()">REPETIR LECCION</button>
-</div>
-</section>
-
+<nav>
+<button class="active" onclick="page('home',this)">🏠 Inicio</button>
+<button onclick="page('course',this)">🗺️ Curso</button>
+<button onclick="page('dictionary',this)">📚 Diccionario</button>
+<button onclick="page('phrases',this)">💬 Frases</button>
+<button onclick="page('review',this)">🧠 Repasar</button>
+<button onclick="page('friends',this)">👥 Amigos</button>
+<button onclick="page('profile',this)">👤 Perfil</button>
+</nav>
+<div id="app"></div>
 </main>
-
-<footer>
-ZAROK © 2026 · Academia internacional<br>
-Un idioma creado para unir al mundo 🌍
-</footer>
+<footer>ZAROK · Lengua ficticia en desarrollo · Progreso guardado en este dispositivo.</footer>
 
 <script>
-const words=[
-["Hola","salo"],
-["Adios","varek"],
-["Yo","mi"],
-["Tu","ti"],
-["Agua","nura"]
+const $=s=>document.querySelector(s);
+const KEY='zarok_v2';
+
+const seed=[
+['mi','yo','pronombre'],['ti','tu','pronombre'],['sa','él/ella','pronombre'],['min','nosotros','pronombre'],['vin','vosotros','pronombre'],['san','ellos','pronombre'],
+['dom','casa','sustantivo'],['lum','luz','sustantivo'],['mar','agua','sustantivo'],['sol','sol','sustantivo'],['lun','luna','sustantivo'],['ter','tierra','sustantivo'],['fir','fuego','sustantivo'],['ven','viento','sustantivo'],['sil','bosque','sustantivo'],['mor','montaña','sustantivo'],['riv','río','sustantivo'],['stel','estrella','sustantivo'],['flor','flor','sustantivo'],['arv','árbol','sustantivo'],
+['bon','bueno','adjetivo'],['mal','malo','adjetivo'],['gran','grande','adjetivo'],['minu','pequeño','adjetivo'],['nov','nuevo','adjetivo'],['ant','antiguo','adjetivo'],['vel','rápido','adjetivo'],['calm','tranquilo','adjetivo'],['klar','claro','adjetivo'],['dur','fuerte','adjetivo'],
+['es','ser/estar','verbo'],['hav','tener','verbo'],['go','ir','verbo'],['vid','ver','verbo'],['aud','escuchar','verbo'],['par','hablar','verbo'],['skr','escribir','verbo'],['leg','leer','verbo'],['man','comer','verbo'],['bev','beber','verbo'],['am','querer','verbo'],['viv','vivir','verbo'],['lern','aprender','verbo'],['don','dar','verbo'],['far','hacer','verbo'],['pens','pensar','verbo'],['sci','saber','verbo'],['help','ayudar','verbo'],
+['sal','hola','expresión'],['ade','adiós','expresión'],['ple','por favor','expresión'],['grati','gracias','expresión'],['yes','sí','expresión'],['no','no','expresión'],['exc','perdón','expresión'],['bon di','buen día','expresión'],['bon nok','buenas noches','expresión'],
+['un','uno','número'],['du','dos','número'],['tri','tres','número'],['kar','cuatro','número'],['pen','cinco','número'],['ses','seis','número'],['sep','siete','número'],['ok','ocho','número'],['nev','nueve','número'],['dek','diez','número'],
+['mat','madre','familia'],['pat','padre','familia'],['frat','hermano/a','familia'],['amik','amigo/a','familia'],['fam','familia','familia'],['inf','niño/a','familia'],
+['pan','pan','comida'],['frut','fruta','comida'],['pom','manzana','comida'],['lak','leche','comida'],['te','té','comida'],['kaf','café','comida'],['ris','arroz','comida'],['sup','sopa','comida'],
+['temp','tiempo','tiempo'],['hod','hoy','tiempo'],['morg','mañana','tiempo'],['yer','ayer','tiempo'],['ora','hora','tiempo'],['di','día','tiempo'],['nok','noche','tiempo'],
+['urb','ciudad','lugares'],['land','país','lugares'],['skol','escuela','lugares'],['bibli','biblioteca','lugares'],['park','parque','lugares'],['strat','calle','lugares'],['butik','tienda','lugares'],
+['kord','corazón','cuerpo'],['kapo','cabeza','cuerpo'],['manu','mano','cuerpo'],['okul','ojo','cuerpo'],['pied','pie','cuerpo'],['san','salud','cuerpo'],
+['musik','música','arte'],['art','arte','arte'],['kolor','color','arte'],['liber','libro','arte'],['lud','juego','arte'],['sport','deporte','arte'],['dan','bailar','arte'],['kant','cantar','arte']
 ];
 
-let xp=Number(localStorage.getItem("zarokXP")||0);
-let questions=[],index=0,points=0,selected=false;
+const prefixes=['a','ba','cor','da','el','fi','ga','ha','il','jo','ka','lu','ma','na','or','pa','ra','sa','ta','va'];
+const suffixes=['a','an','ar','en','er','i','ik','im','in','ir','is','on','or','os','um','un','ur','us','ya','yo','el','et','iv','al','ara'];
+const dict=[];
+const seen=new Set();
 
-document.getElementById("xp").textContent=xp;
+function add(w,t,c){
+ if(!seen.has(w.toLowerCase())){
+  seen.add(w.toLowerCase());
+  dict.push({w,t,c});
+ }
+}
+seed.forEach(x=>add(...x));
+
+for(let a of prefixes){
+ for(let b of suffixes){
+  for(let x of seed){
+   if(dict.length<10000)add(a+x[0]+b,'forma compuesta de '+x[1],'compuesta');
+  }
+ }
+}
+dict.length=10000;
+
+const units=[
+'Saludos y presentaciones','Pronombres','Números','Familia','La casa','Comida y bebida','Colores y formas','Naturaleza','Animales','El cuerpo',
+'Emociones','Rutinas','La escuela','La ciudad','Transporte','Tiempo y calendario','Ropa','Compras','Restaurante','Viajes',
+'Preguntas','Verbos básicos','Adjetivos','Preposiciones','Direcciones','Amistad','Hobbies','Música y arte','Deportes','Tecnología',
+'Internet','Trabajo','Profesiones','Salud','Clima','Plantas','Animales salvajes','Mar y océano','Montañas','Ciencia',
+'Matemáticas','Historia','Geografía','Cultura','Sociedad','Hogar avanzado','Cocina','Mercado','Hotel','Aeropuerto',
+'Estación','Conversación','Opiniones','Planes','Invitaciones','Celebraciones','Emergencias','Naturaleza avanzada','Medio ambiente','Energía',
+'Materiales','Herramientas','Construcción','Jardín','Agricultura','Comunidad','Gobierno','Economía','Medios','Fotografía',
+'Cine','Literatura','Teatro','Filosofía','Espacio','Astronomía','Biología','Física','Química','Informática',
+'Programación','Diseño','Negocios','Emprender','Debate','Expresiones','Modismos','Conectores','Tiempos verbales','Oraciones complejas',
+'Lectura','Escritura','Escucha','Pronunciación','Repaso general','Conversación fluida','Dominio Zarok'
+];
+
+const phrases=[
+['Sal!','¡Hola!'],['Bon di!','¡Buenos días!'],['Bon nok!','¡Buenas noches!'],
+['Ade!','¡Adiós!'],['Grati!','¡Gracias!'],['Ple, help mi.','Por favor, ayúdame.'],
+['Kom es ti?','¿Cómo estás?'],['Mi es bon.','Estoy bien.'],
+['Mi nom es…','Me llamo…'],['Ki nom es ti?','¿Cómo te llamas?'],
+['Mi lern Zarok.','Estoy aprendiendo Zarok.'],['Mi ne komprend.','No entiendo.'],
+['Par lent, ple.','Habla despacio, por favor.'],['Ubi es dom?','¿Dónde está la casa?'],
+['Mi vol mar.','Quiero agua.'],['Mi am musik.','Me gusta la música.'],
+['Nos es amik.','Somos amigos.'],['La lum es bon.','La luz es buena.'],
+['Hod es bon di.','Hoy es un buen día.'],['Adé, til morg.','Adiós, hasta mañana.']
+];
+
+let state=JSON.parse(localStorage.getItem(KEY)||'null')||{
+ xp:0,gems:20,streak:0,last:'',done:[],learned:[],review:[],group:'',name:'Aprendiz'
+};
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(state));
+ stats();
+}
+function stats(){
+ $('#xp').textContent=state.xp;
+ $('#gems').textContent=state.gems;
+ $('#streak').textContent=state.streak;
+ $('#level').textContent=1+Math.floor(state.xp/100);
+}
+function day(){
+ let d=new Date().toISOString().slice(0,10);
+ if(state.last!==d){
+  let y=new Date(Date.now()-86400000).toISOString().slice(0,10);
+  state.streak=state.last===y?state.streak+1:1;
+  state.last=d;
+ }
+}
+function page(p,b){
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+ if(b)b.classList.add('active');
+ if(p==='home')home();
+ if(p==='course')course();
+ if(p==='dictionary')dictionary();
+ if(p==='phrases')phrasePage();
+ if(p==='review')review();
+ if(p==='friends')friends();
+ if(p==='profile')profile();
+}
+
+function home(){
+ $('#app').innerHTML=`
+ <div class="card" style="background:#e1f8eb">
+ <h1>¡Bienvenido a ZAROK! ✨</h1>
+ <p>Aprende un idioma nuevo y descubre un mundo de palabras.</p>
+ <button onclick="course()">Empezar a aprender →</button>
+ </div>
+ <div class="grid">
+ <div class="card"><p>Experiencia</p><div class="big">${state.xp} XP</div></div>
+ <div class="card"><p>Lecciones completadas</p><div class="big">${state.done.length}/1000</div></div>
+ <div class="card"><p>Palabras aprendidas</p><div class="big">${state.learned.length}</div></div>
+ <div class="card"><p>Diccionario</p><div class="big">${dict.length.toLocaleString('es-ES')}</div></div>
+ </div>
+ <div class="card"><h2>Tu aventura empieza aquí</h2>
+ <p>Completa lecciones, gana experiencia y amplía tu vocabulario.</p>
+ <button onclick="course()">Ver el curso</button></div>`;
+ stats();
+}
+
+function course(){
+ let h=`<h1>🗺️ Curso de Zarok</h1>
+ <p>100 unidades · 10 lecciones por unidad · 1.000 lecciones.</p>
+ <div class="progress"><span style="width:${state.done.length/10}%"></span></div>
+ <p>${state.done.length} de 1.000 lecciones completadas</p><div class="grid">`;
+ units.forEach((u,i)=>{
+  let n=state.done.filter(x=>x.startsWith(i+'-')).length;
+  h+=`<div class="card"><b>UNIDAD ${i+1}</b><h3>${u}</h3>
+  <div class="progress"><span style="width:${n*10}%"></span></div>
+  <div class="lessongrid">`;
+  for(let j=0;j<10;j++){
+   let done=state.done.includes(i+'-'+j);
+   h+=`<button onclick="startLesson(${i},${j})" style="padding:10px 3px;background:${done?'#d9f4e4':'#e5eaf2'};color:#263238">${done?'✓':j+1}</button>`;
+  }
+  h+='</div></div>';
+ });
+ $('#app').innerHTML=h+'</div>';
+}
+
+let quiz=null;
+function wordsForLesson(i,j){
+ let arr=[];
+ for(let n=0;n<5;n++)arr.push(dict[((i*10+j)*5+n*7)%seed.length]);
+ return arr;
+}
+function startLesson(i,j){
+ quiz={i,j,ws:wordsForLesson(i,j),at:0,correct:0,selected:false};
+ question();
+}
+function question(){
+ let q=quiz,item=q.ws[q.at];
+ let opts=[item,...q.ws.filter(x=>x!==item)];
+ while(opts.length<4)opts.push(seed[Math.floor(Math.random()*seed.length)]&&dict[Math.floor(Math.random()*seed.length)]);
+ opts=opts.slice(0,4).sort(()=>Math.random()-.5);
+ q.opts=opts;
+ $('#app').innerHTML=`
+ <div class="card">
+ <button onclick="course()">✕ Salir</button>
+ <p>UNIDAD ${q.i+1} · LECCIÓN ${q.j+1}</p>
+ <div class="progress"><span style="width:${q.at*20}%"></span></div>
+ <p>Pregunta ${q.at+1} de 5</p>
+ <div class="big">${item.w}</div>
+ <p>Selecciona la traducción correcta:</p>
+ ${opts.map((o,k)=>`<button class="choice" onclick="answer(${k})">${o.t}</button>`).join('')}
+ <div id="feedback"></div>
+ <button id="next" disabled onclick="nextQuestion()">Continuar</button>
+ </div>`;
+}
+function answer(k){
+ if(quiz.selected)return;
+ quiz.selected=true;
+ let ok=quiz.opts[k].w===quiz.ws[quiz.at].w;
+ if(ok)quiz.correct++;
+ document.querySelectorAll('.choice').forEach((b,i)=>{
+  b.disabled=true;
+  if(quiz.opts[i].w===quiz.ws[quiz.at].w)b.classList.add('correct');
+  else if(i===k)b.classList.add('wrong');
+ });
+ $('#feedback').innerHTML=`<div class="notice ${ok?'green':''}">${ok?'¡Correcto!':'La respuesta era: '+quiz.ws[quiz.at].t}</div>`;
+ $('#next').disabled=false;
+}
+function nextQuestion(){
+ if(quiz.at<4){
+  quiz.at++;quiz.selected=false;question();
+ }else{
+  let id=quiz.i+'-'+quiz.j;
+  if(!state.done.includes(id))state.done.push(id);
+  state.xp+=quiz.correct*10+5;
+  state.gems+=Math.max(1,quiz.correct);
+  quiz.ws.forEach(w=>{
+   if(!state.learned.includes(w.w))state.learned.push(w.w);
+   if(!state.review.includes(w.w))state.review.push(w.w);
+  });
+  day();save();
+  $('#app').innerHTML=`<div class="card"><h1>¡Lección terminada! 🎉</h1>
+  <div class="big">${quiz.correct}/5</div>
+  <p>Has ganado ${quiz.correct*10+5} XP y ${Math.max(1,quiz.correct)} gemas.</p>
+  <button onclick="course()">Volver al curso</button>
+  <button onclick="startLesson(${quiz.i},${quiz.j})">Repetir</button></div>`;
+ }
+}
 
 function dictionary(){
-document.getElementById("dictionary").innerHTML=
-words.map(w=>`<div class="word"><span>${w[0]}</span><b>${w[1]}</b></div>`).join("");
+ $('#app').innerHTML=`<h1>📚 Diccionario Zarok</h1>
+ <p>${dict.length.toLocaleString('es-ES')} entradas. Busca en Zarok o español.</p>
+ <input id="search" placeholder="Buscar palabra o traducción..." oninput="searchWords()">
+ <div id="results"></div>
+ <div class="notice">El diccionario incluye vocabulario base y formas compuestas generadas automáticamente. Estas últimas son propuestas en desarrollo, no palabras validadas.</div>`;
+ searchWords();
 }
-dictionary();
-
-function start(){
-questions=[...words].sort(()=>Math.random()-.5);
-index=0;
-points=0;
-document.getElementById("home").style.display="none";
-document.getElementById("result").style.display="none";
-document.getElementById("quiz").style.display="block";
-showQuestion();
+function searchWords(){
+ let term=($('#search')?.value||'').toLowerCase();
+ let found=dict.filter(x=>(x.w+' '+x.t+' '+x.c).toLowerCase().includes(term)).slice(0,100);
+ $('#results').innerHTML=found.map(w=>`<div class="word"><div><strong>${w.w}</strong><br><small>${w.c}</small></div><div>${w.t}</div></div>`).join('')||'<p>No hay resultados.</p>';
 }
 
-function showQuestion(){
-selected=false;
-document.getElementById("next").disabled=true;
-document.getElementById("feedback").textContent="";
-document.getElementById("number").textContent=`Pregunta ${index+1} de 5`;
-document.getElementById("progress").style.width=(index/5*100)+"%";
-document.getElementById("question").textContent=questions[index][0];
-
-let correct=questions[index][1];
-let options=[correct,...words.filter(w=>w[1]!==correct).map(w=>w[1])]
-.sort(()=>Math.random()-.5);
-
-document.getElementById("answers").innerHTML="";
-options.forEach(answer=>{
-let btn=document.createElement("button");
-btn.className="option";
-btn.textContent=answer;
-btn.onclick=()=>{
-if(selected)return;
-selected=true;
-if(answer===correct){
-points++;
-document.getElementById("feedback").textContent="¡Correcto! ⭐";
-}else{
-document.getElementById("feedback").textContent="La respuesta correcta es: "+correct;
+function phrasePage(){
+ $('#app').innerHTML='<h1>💬 Frases útiles</h1>'+phrases.map(p=>`
+ <div class="word"><div><strong>${p[0]}</strong><br>
+ <button onclick="saveWord('${p[0].replaceAll("'","")}')">☆ Guardar</button></div>
+ <div>${p[1]}</div></div>`).join('');
 }
-document.querySelectorAll(".option").forEach(b=>b.disabled=true);
-document.getElementById("next").disabled=false;
-};
-document.getElementById("answers").appendChild(btn);
-});
+function saveWord(w){
+ if(!state.learned.includes(w))state.learned.push(w);
+ if(!state.review.includes(w))state.review.push(w);
+ save();
 }
 
-function advance(){
-index++;
-if(index>=5){finish();}else{showQuestion();}
+function review(){
+ $('#app').innerHTML=`<h1>🧠 Repasar</h1>
+ <div class="card"><div class="big">${state.review.length}</div>
+ <p>Palabras en tu lista de repaso.</p>
+ ${state.review.length?'<button onclick="reviewQuiz()">Comenzar repaso</button>':'Completa lecciones o guarda frases para añadir palabras.'}</div>`;
+}
+function reviewQuiz(){
+ let list=state.review.slice().sort(()=>Math.random()-.5).slice(0,10);
+ let i=0,score=0;
+ function show(){
+  if(i>=list.length){
+   state.xp+=score*5;state.gems+=score;save();
+   $('#app').innerHTML=`<h1>¡Repaso terminado!</h1><div class="big">${score}/${list.length}</div><button onclick="review()">Volver</button>`;
+   return;
+  }
+  let w=dict.find(x=>x.w===list[i])||{w:list[i],t:phrases.find(p=>p[0]===list[i])?.[1]||'expresión'};
+  let opts=[w,...dict.filter(x=>x.w!==w.w&&x.c===w.c).slice(0,3)].sort(()=>Math.random()-.5);
+  $('#app').innerHTML=`<div class="card"><p>${i+1}/${list.length}</p><div class="big">${w.w}</div>
+  ${opts.map(o=>`<button class="choice" onclick="if(!window.answered){window.answered=true;if('${o.t.replaceAll("'","\\'")}'==='${w.t.replaceAll("'","\\'")}')score++;setTimeout(()=>{window.answered=false;i++;show()},400)}">${o.t}</button>`).join('')}</div>`;
+ }
+ show();
 }
 
-function finish(){
-document.getElementById("quiz").style.display="none";
-document.getElementById("result").style.display="block";
-let earned=points*10;
-xp+=earned;
-localStorage.setItem("zarokXP",xp);
-document.getElementById("xp").textContent=xp;
-document.getElementById("score").textContent=`Has acertado ${points} de 5 preguntas.`;
-document.getElementById("earned").textContent=earned;
+function friends(){
+ $('#app').innerHTML=`<h1>👥 Amigos</h1>
+ <div class="card"><h3>Tu grupo</h3>
+ <p>${state.group?'Código: '+state.group:'Todavía no tienes grupo.'}</p>
+ <button onclick="createGroup()">Crear grupo</button>
+ <button onclick="shareGroup()" ${state.group?'':'disabled'}>Compartir invitación</button></div>
+ <div class="card"><h3>Unirse a un grupo</h3>
+ <input id="joinCode" placeholder="Introduce el código">
+ <button onclick="joinGroup()">Unirme</button></div>
+ <div class="notice">Los códigos sirven como invitaciones. Esta versión no sincroniza cuentas ni clasificaciones entre distintos dispositivos; para eso hace falta un servidor.</div>`;
+}
+function createGroup(){
+ state.group='ZAR-'+Math.random().toString(36).slice(2,7).toUpperCase();
+ save();friends();
+}
+function joinGroup(){
+ let c=$('#joinCode').value.trim().toUpperCase();
+ if(!c)return alert('Escribe un código.');
+ state.group=c;save();friends();
+}
+function shareGroup(){
+ let text='¡Únete a mi grupo de Zarok! Código: '+state.group+' '+location.href;
+ if(navigator.share)navigator.share({title:'Grupo Zarok',text});
+ else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>alert('Invitación copiada.'));
+ else alert(text);
 }
 
-function back(){
-document.getElementById("result").style.display="none";
-document.getElementById("home").style.display="block";
+function profile(){
+ $('#app').innerHTML=`<h1>👤 Mi perfil</h1>
+ <div class="card"><p>Nombre de aprendiz</p>
+ <input id="name" value="${state.name}">
+ <button onclick="state.name=$('#name').value||'Aprendiz';save();alert('Guardado')">Guardar</button></div>
+ <div class="grid">
+ <div class="card">Nivel<div class="big">${1+Math.floor(state.xp/100)}</div></div>
+ <div class="card">Experiencia<div class="big">${state.xp} XP</div></div>
+ <div class="card">Racha<div class="big">${state.streak} 🔥</div></div>
+ <div class="card">Lecciones<div class="big">${state.done.length}</div></div>
+ <div class="card">Palabras<div class="big">${state.learned.length}</div></div>
+ </div>
+ <div class="card"><h3>Privacidad</h3>
+ <p>Tu progreso se guarda en este navegador. Si borras sus datos, puedes perderlo.</p>
+ <button style="background:#c33" onclick="if(confirm('¿Borrar todo tu progreso?')){localStorage.removeItem(KEY);location.reload()}">Borrar progreso</button></div>`;
 }
+home();
 </script>
-
 </body>
-  </html>
+</html>
